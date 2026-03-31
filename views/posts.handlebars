@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Posts</title>
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      margin: 0;
+      padding: 2rem;
+      background: linear-gradient(120deg, #f9f7f2, #efe7dc);
+      color: #2e2a26;
+    }
+
+    h1 {
+      margin-top: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .post {
+      background: #fff;
+      border: 1px solid #dbcbb9;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      box-shadow: 0 6px 20px rgba(45, 31, 18, 0.08);
+    }
+
+    .meta {
+      color: #6a5c50;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Social Media Posts</h1>
+
+  {{#if posts.length}}
+    {{#each posts}}
+      <article class="post">
+        <div class="meta">
+          <strong>@{{author}}</strong> • {{createdAt}}
+        </div>
+        <div>{{content}}</div>
+        {{#if imageUrl}}
+          <img src="{{imageUrl}}" alt="Post image" />
+        {{/if}}
+      </article>
+    {{/each}}
+  {{else}}
+    <p>No posts available yet.</p>
+  {{/if}}
+</body>
+</html>
